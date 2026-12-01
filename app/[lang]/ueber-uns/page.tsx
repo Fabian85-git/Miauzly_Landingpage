@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
-import Link from "next/link"
+import { LocalizedLink } from "@/components/localized-link"
 import { ArrowLeft } from "lucide-react"
 import Image from "next/image"
 import { Footer } from "@/components/footer"
@@ -21,12 +21,12 @@ export default function UeberUnsPage() {
       {/* Header */}
       <header className="sticky top-0 z-50 backdrop-blur-md bg-gray-900/95 border-b border-gray-800">
         <div className="relative mx-auto max-w-7xl px-4 py-4 min-h-[90px] md:min-h-[150px]">
-          <Link
+          <LocalizedLink
             href="/"
             className="absolute top-6 left-6 md:top-9 md:left-9 h-[60px] w-[60px] md:h-[100px] md:w-[100px]"
           >
             <LogoWhite />
-          </Link>
+          </LocalizedLink>
           <div className="absolute top-6 right-6 md:top-9 md:right-9">
             <LanguageToggle />
           </div>
@@ -35,13 +35,13 @@ export default function UeberUnsPage() {
 
       {/* Content */}
       <main className="flex-1 w-full max-w-4xl mx-auto px-4 py-12">
-        <Link
+        <LocalizedLink
           href="/"
           className="inline-flex items-center gap-2 text-gray-600 hover:text-[#4982A6] transition-colors mb-8"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>{t.aboutUs.backLink}</span>
-        </Link>
+        </LocalizedLink>
 
         <h1 className="text-4xl md:text-5xl font-normal mb-12 text-[#2D2D2D]">{t.aboutUs.title}</h1>
 

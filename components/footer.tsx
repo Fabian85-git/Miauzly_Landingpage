@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react"
 import { Instagram } from "lucide-react"
 import { useLanguage } from "@/contexts/language-context"
-import Link from "next/link"
+import { LocalizedLink } from "@/components/localized-link"
 
 export function Footer() {
   const { t } = useLanguage()
@@ -42,29 +42,29 @@ export function Footer() {
             <h4 className="text-sm opacity-60">{t.footer.legal}</h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/impressum" className="text-gray-400 hover:text-[#4ECDC4] transition-colors">
+                <LocalizedLink href="/impressum" className="text-gray-400 hover:text-[#4ECDC4] transition-colors">
                   {t.footer.links.impressum}
-                </Link>
+                </LocalizedLink>
               </li>
               <li>
-                <Link href="/datenschutz" className="text-gray-400 hover:text-[#4ECDC4] transition-colors">
+                <LocalizedLink href="/datenschutz" className="text-gray-400 hover:text-[#4ECDC4] transition-colors">
                   {t.footer.links.datenschutz}
-                </Link>
+                </LocalizedLink>
               </li>
               <li>
-                <Link href="/agb" className="text-gray-400 hover:text-[#4ECDC4] transition-colors">
+                <LocalizedLink href="/agb" className="text-gray-400 hover:text-[#4ECDC4] transition-colors">
                   {t.footer.links.agb}
-                </Link>
+                </LocalizedLink>
               </li>
               <li>
-                <Link href="/faq" className="text-gray-400 hover:text-[#4ECDC4] transition-colors">
+                <LocalizedLink href="/faq" className="text-gray-400 hover:text-[#4ECDC4] transition-colors">
                   {t.faq.title}
-                </Link>
+                </LocalizedLink>
               </li>
               <li>
-                <Link href="/verhaltenskodex" className="text-gray-400 hover:text-[#4ECDC4] transition-colors">
+                <LocalizedLink href="/verhaltenskodex" className="text-gray-400 hover:text-[#4ECDC4] transition-colors">
                   Verhaltenskodex
-                </Link>
+                </LocalizedLink>
               </li>
               <li>
                 <a href="mailto:hello@miauzly.ch" className="text-gray-400 hover:text-[#4ECDC4] transition-colors">
