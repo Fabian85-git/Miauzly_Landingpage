@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
-import Link from "next/link"
+import { LocalizedLink } from "@/components/localized-link"
 import { ArrowLeft } from 'lucide-react'
 import { Footer } from "@/components/footer"
 import { LogoWhite } from "@/components/logo-white"
@@ -21,12 +21,12 @@ export default function ImpressumPage() {
       <header className="sticky top-0 z-50 backdrop-blur-md bg-gray-900/95 border-b border-gray-800">
         <div className="relative mx-auto max-w-7xl px-4 py-4 min-h-[90px] md:min-h-[150px]">
           {/* Logo - same position as landing page */}
-          <Link
+          <LocalizedLink
             href="/"
             className="absolute top-6 left-6 md:top-9 md:left-9 h-[60px] w-[60px] md:h-[100px] md:w-[100px]"
           >
             <LogoWhite />
-          </Link>
+          </LocalizedLink>
 
           {/* Language Toggle - same position as landing page */}
           <div className="absolute top-6 right-6 md:top-9 md:right-9">
@@ -37,13 +37,13 @@ export default function ImpressumPage() {
 
       {/* Content */}
       <main className="flex-1 mx-auto max-w-4xl px-4 py-12 font-sans">
-        <Link
+        <LocalizedLink
           href="/"
           className="inline-flex items-center gap-2 text-gray-600 hover:text-brand-blue transition-colors mb-8"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>{t.imprint.backLink}</span>
-        </Link>
+        </LocalizedLink>
 
         <h1 className="text-4xl md:text-5xl mb-8 font-sans">{t.imprint.title}</h1>
 

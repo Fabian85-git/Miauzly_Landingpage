@@ -1,12 +1,13 @@
 "use client"
 
 import Link from "next/link"
+import { LocalizedLink } from "@/components/localized-link"
 import { LogoWhite } from "@/components/logo-white"
 import { LanguageToggle } from "@/components/language-toggle"
 import { useLanguage } from "@/contexts/language-context"
 
 export function Hero() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
 
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
@@ -23,12 +24,12 @@ export function Hero() {
       </div>
 
       <nav className="absolute top-0 left-0 right-0 z-20 flex items-center justify-end px-6 md:px-9 pt-6 md:pt-9 gap-4 md:gap-6">
-        <Link
+        <LocalizedLink
           href="/ueber-uns"
           className="text-white/90 hover:text-white text-sm md:text-base font-medium transition-colors"
         >
           {t.aboutUs.navLabel}
-        </Link>
+        </LocalizedLink>
         <Link
           href="https://my.miauzly.ch"
           className="text-white/90 hover:text-white text-sm md:text-base font-medium transition-colors"
@@ -46,7 +47,7 @@ export function Hero() {
               <span className="text-sm text-white">{t.hero.badge}</span>
             </div> */}
 
-            <h1 lang="de" className="mb-6 max-w-full break-words text-left text-[42px] font-normal leading-[1.05] tracking-normal text-white hyphens-auto sm:text-5xl md:text-6xl lg:text-[57px]">
+            <h1 lang={language} className="mb-6 max-w-full break-words text-left text-[42px] font-normal leading-[1.05] tracking-normal text-white hyphens-auto sm:text-5xl md:text-6xl lg:text-[57px]">
               {t.hero.title}
             </h1>
 

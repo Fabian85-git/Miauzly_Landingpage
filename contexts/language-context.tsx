@@ -1,32 +1,28 @@
 "use client"
 
 import type React from "react"
-import { createContext, useContext, useState, useEffect } from "react"
+import { createContext, useContext, useState } from "react"
+import { usePathname, useRouter } from "next/navigation"
 import type { Language } from "@/lib/translations"
 import { translations } from "@/lib/translations"
 
 interface LanguageContextType {
   language: Language
   setLanguage: (lang: Language) => void
-  t: typeof translations.de
+  t: (typeof translations)[Language]
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("de")
-
-  // Load language from localStorage on mount
-  useEffect(() => {
-    const savedLanguage = localStorage.getItem("miauzly-language") as Language
-    if (savedLanguage && (savedLanguage === "de" || savedLanguage === "en")) {
-      setLanguageState(savedLanguage)
-    }
-  }, [])
+export function LanguageProvider({ children, initialLanguage }: { children: React.ReactNode; initialLanguage: Language }) {
+  const [language, setLanguageState] = useState<Language>(initialLanguage)
+  const pathname = usePathname()
+  const router = useRouter()
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang)
-    localStorage.setItem("miauzly-language", lang)
+    const routeWithoutLocale = pathname.replace(/^\/(de|en)(?=\/|$)/, "")
+    router.push(`/${lang}${routeWithoutLocale}`)
   }
 
   const t = translations[language]

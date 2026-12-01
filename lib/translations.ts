@@ -321,6 +321,7 @@ export const translations = {
       audiences: [
         {
           title: "For cat owners",
+          subtitle: "Find a caring cat sitter nearby",
           benefits: [
             "Connect with cat owners in your area",
             "Or find loving, verified cat sitters for a fee\n",
@@ -328,6 +329,7 @@ export const translations = {
         },
         {
           title: "For cat sitters",
+          subtitle: "Offer thoughtful cat care on your schedule",
           benefits: [
             "Share your love for cats – and earn flexibly\n",
             "Decide yourself when and how often you are available\n",
